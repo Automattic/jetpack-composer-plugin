@@ -1,8 +1,8 @@
 {
 	"name": "automattic/jetpack-composer-plugin",
 	"description": "A custom installer plugin for Composer to move Jetpack packages out of `vendor/` so WordPress's translation infrastructure will find their strings.",
-	"type": "composer-plugin",
 	"license": "GPL-2.0-or-later",
+	"type": "composer-plugin",
 	"keywords": [
 		"jetpack",
 		"composer",
@@ -14,14 +14,27 @@
 		"composer-plugin-api": "^2.2"
 	},
 	"require-dev": {
+		"automattic/phpunit-select-config": "^1.0.13-alpha",
 		"composer/composer": "^2.2",
-		"yoast/phpunit-polyfills": "^4.0.0",
-		"automattic/phpunit-select-config": "^1.0.12"
+		"yoast/phpunit-polyfills": "^4.0.0"
 	},
+	"minimum-stability": "dev",
+	"prefer-stable": true,
 	"autoload": {
 		"classmap": [
 			"src/"
 		]
+	},
+	"extra": {
+		"branch-alias": {
+			"dev-trunk": "5.0.x-dev"
+		},
+		"changelogger": {
+			"link-template": "https://github.com/Automattic/jetpack-composer-plugin/compare/v${old}...v${new}"
+		},
+		"class": "Automattic\\Jetpack\\Composer\\Plugin",
+		"mirror-repo": "Automattic/jetpack-composer-plugin",
+		"plugin-modifies-install-path": true
 	},
 	"scripts": {
 		"phpunit": [
@@ -29,18 +42,5 @@
 		],
 		"test-php": "@composer phpunit",
 		"test-php-coverage": "php -dpcov.directory=. ./vendor/bin/phpunit-select-config phpunit.#.xml.dist --coverage-php \"$COVERAGE_DIR/php.cov\""
-	},
-	"minimum-stability": "dev",
-	"prefer-stable": true,
-	"extra": {
-		"plugin-modifies-install-path": true,
-		"class": "Automattic\\Jetpack\\Composer\\Plugin",
-		"mirror-repo": "Automattic/jetpack-composer-plugin",
-		"changelogger": {
-			"link-template": "https://github.com/Automattic/jetpack-composer-plugin/compare/v${old}...v${new}"
-		},
-		"branch-alias": {
-			"dev-trunk": "5.0.x-dev"
-		}
 	}
 }
